@@ -7,9 +7,6 @@ const std::string& Enemy::getName() const {
     return name_;
 }
 
-int Enemy::getHp() const {
-    return hp_;
-}
 
 int Enemy::getDamage() const {
     return damage_;

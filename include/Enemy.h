@@ -14,7 +14,6 @@ public:
     Enemy(const std::string& name, int maxHp, int damage);
 
     const std::string& getName() const;
-    int getHp() const;
     int getDamage() const;
     bool isAlive() const;
 

@@ -1,6 +1,3 @@
-//
-// Created by User on 12/2/2026.
-//
 #pragma once
 
 #include <iostream>
@@ -12,21 +9,20 @@ private:
     int hp_;
     int maxHp_;
     int damage_;
+    static int activeInstances_;
 
 public:
-    // Constructor: sets starting values when you create a Player
     Player(const std::string& name, int maxHp, int damage);
+    Player(const Player& other);
+    Player& operator=(const Player& other);
+    ~Player();
 
-    // Getters: 'const' promises these won't modify the Player
-    int getHp() const;
     int getDamage() const;
     bool isAlive() const;
 
-    // Actions: these modify the Player's state
     void takeDamage(int amount);
     void heal(int amount);
     void boostDamage(int bonus);
 
-    // Lets you print a Player directly with: std::cout << hero;
     friend std::ostream& operator<<(std::ostream& os, const Player& player);
 };

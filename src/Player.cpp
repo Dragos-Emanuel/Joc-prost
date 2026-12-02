@@ -1,10 +1,30 @@
 #include "Player.h"
 
-Player::Player(const std::string& name, int maxHp, int damage)
-    : name_(name), hp_(maxHp), maxHp_(maxHp), damage_(damage) {}
+int Player::activeInstances_ = 0;
 
-int Player::getHp() const {
-    return hp_;
+Player::Player(const std::string& name, int maxHp, int damage)
+    : name_(name), hp_(maxHp), maxHp_(maxHp), damage_(damage) {
+    ++activeInstances_;
+}
+
+Player::Player(const Player& other)
+    : name_(other.name_), hp_(other.hp_), maxHp_(other.maxHp_), damage_(other.damage_) {
+    ++activeInstances_;
+}
+
+Player& Player::operator=(const Player& other) {
+    if (this == &other) {
+        return *this;
+    }
+    name_ = other.name_;
+    hp_ = other.hp_;
+    maxHp_ = other.maxHp_;
+    damage_ = other.damage_;
+    return *this;
+}
+
+Player::~Player() {
+    --activeInstances_;
 }
 
 int Player::getDamage() const {

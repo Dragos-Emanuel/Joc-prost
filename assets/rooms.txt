@@ -1,0 +1,2 @@
+1|Turnul Magurele|Skeleton|45|10
+2|PB Tower|Zombie|35|8|Zombie (da mai smecher)|40|10
