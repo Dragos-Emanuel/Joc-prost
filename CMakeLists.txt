@@ -73,6 +73,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/internal/Detail.cpp
         src/Player.cpp
         src/Enemy.cpp
+        src/Boon.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
