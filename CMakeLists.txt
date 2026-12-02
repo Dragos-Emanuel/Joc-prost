@@ -71,6 +71,8 @@ target_sources(${MAIN_LIBRARY_NAME}
     PRIVATE
         src/Example.cpp
         src/internal/Detail.cpp
+        src/Player.cpp
+        src/Enemy.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
